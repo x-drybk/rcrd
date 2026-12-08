@@ -445,6 +445,11 @@ main{width:100%;margin-left:0}
 .playback-device:hover:not(:disabled) .playback-device-status,.playback-device:focus-visible .playback-device-status{color:#102c21}
 .player-actions button.playback-device[aria-pressed="true"]{border-color:var(--lime)}
 .playback-device:disabled{opacity:.5;cursor:default}
+.collection-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.collection-card,.collection-card .album-meta{min-width:0}
+.collection-card .album-meta h3,.collection-card .album-meta p{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:900px){.collection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .want-card-actions,.collection-card-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:9px}
 .collection-card-actions:empty{display:none}
 .want-card .find-listing,.want-card .wantlist-shop,.collection-card .collection-spotify,.collection-card .collection-notes-button{display:inline-flex;align-items:center;justify-content:center;min-height:29px;padding:4px 8px;border:1px solid transparent;border-radius:4px;font:600 10px/1.2 'DM Sans',sans-serif;text-align:center;text-decoration:none;white-space:nowrap;transition:background-color .15s ease,color .15s ease,border-color .15s ease}

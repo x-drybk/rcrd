@@ -59,6 +59,7 @@ const { createFixture, ORIGIN } = require('../walkthrough/source/demo-fixture.cj
     await page.locator('#sidebarPlaylistTrigger').click();
     await page.locator('#sidebarPlaylistList [data-playlist-id="0000000000000000000800"]').click();
     await page.locator('#spotifyEditPlaylist').click();
+    await page.waitForFunction(() => document.querySelector('#spotifyEditPlaylistName').value === 'Morning records');
     assert.equal(await page.locator('#spotifyEditPlaylistName').inputValue(), 'Morning records');
     await page.locator('#spotifyEditPlaylistName').fill('Afternoon records');
     await page.locator('#spotifyEditPlaylistNameForm button').click();
