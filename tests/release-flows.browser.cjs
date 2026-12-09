@@ -107,6 +107,19 @@ const { createFixture, ORIGIN } = require('../walkthrough/source/demo-fixture.cj
     assert.equal(await page.locator('#spotifyEditPlaylistDialog').evaluate(dialog => dialog.open), false, 'account change closes the previous account playlist editor');
 
     await page.setViewportSize({ width: 360, height: 780 });
+    const openMenu = page.getByRole('button', { name: 'Open menu', exact: true });
+    const closeMenu = page.getByRole('button', { name: 'Close menu', exact: true });
+    await openMenu.press('Enter');
+    assert.equal(await closeMenu.count(), 1, 'drawer exposes one Close menu control');
+    assert.equal(await closeMenu.evaluate(element => element === document.activeElement), true);
+    await page.keyboard.press('Escape');
+    assert.equal(await openMenu.evaluate(element => element === document.activeElement), true);
+    await openMenu.press('Enter');
+    await page.locator('.mobile-nav-backdrop').click({ position: { x: 350, y: 100 } });
+    assert.equal(await openMenu.evaluate(element => element === document.activeElement), true);
+    await page.keyboard.press('Control+k');
+    const search = page.getByRole('textbox', { name: 'Search', exact: true });
+    assert.equal(await search.evaluate(element => element === document.activeElement), true);
     for (const view of ['spotify', 'collection', 'wantlist']) {
       await page.evaluate(name => document.querySelector(`[data-view="${name}"]`).click(), view);
       const bounds = await page.evaluate(() => ({ width: innerWidth, scroll: document.documentElement.scrollWidth }));

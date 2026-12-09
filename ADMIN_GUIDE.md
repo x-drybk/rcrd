@@ -252,8 +252,18 @@ node --check app.js
 node --check server.js
 npm test
 npm run test:launcher
+npm run test:windows-hardening
 node --test tests/server-security.test.cjs
 ```
+
+The Windows hardening check requires PowerShell 7 (`pwsh` on `PATH`). Run the updater checks from Windows PowerShell 5.1 so the updater and its child processes use the Windows PowerShell module paths.
+
+```powershell
+npm run test:update-installer
+npm run test:update-apply
+```
+
+The updater and hardening checks run on disposable local fixtures and are included in the Windows GitHub Actions `test` job.
 
 If npm is unavailable but Node is on `PATH`, run the same logic with:
 

@@ -1833,7 +1833,7 @@ test('connected status starts the player before background Spotify requests', as
   h.load('refreshSpotifyStatus');
   await h.run('refreshSpotifyStatus()');
   assert.deepEqual(events, ['/api/spotify/status', 'player', 'profile', 'recent', 'playlists', 'library']);
-  assert.match(markup, /<script defer src="https:\/\/sdk\.scdn\.co\/spotify-player\.js"><\/script>\s*<script src="app\.js"><\/script>/);
+  assert.match(markup, /<script defer src="https:\/\/sdk\.scdn\.co\/spotify-player\.js"><\/script>\s*<script src="assets\/spotify-mix\.js"><\/script>\s*<script src="app\.js"><\/script>/);
 });
 
 test('a changed Spotify account marker resets in-memory user state before loading the new account', async () => {

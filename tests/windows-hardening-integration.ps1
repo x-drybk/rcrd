@@ -1,3 +1,5 @@
+#Requires -Version 7.0
+
 $ErrorActionPreference = 'Stop'
 
 function Assert-Condition($Condition, $Message) {
@@ -60,7 +62,7 @@ try {
   Copy-Item -LiteralPath $source -Destination $server
   Copy-Item -LiteralPath (Join-Path $repository 'package.json') -Destination (Join-Path $root 'package.json')
   New-Item -ItemType Directory -Path (Join-Path $root 'scripts') -Force | Out-Null
-  foreach ($module in @('History-Event-Index.cjs', 'History-Transaction.cjs')) {
+  foreach ($module in @('History-Event-Index.cjs', 'History-Queries.cjs', 'History-Transaction.cjs')) {
     Copy-Item -LiteralPath (Join-Path $repository "scripts/$module") -Destination (Join-Path $root "scripts/$module")
   }
   Copy-Item -LiteralPath $preloadSource -Destination $preload

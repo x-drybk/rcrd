@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
-const sourceFiles = new Set(['app.js', 'server.js'].map(name => path.join(root, name).toLowerCase()));
+const sourceFiles = new Set(['app.js', 'server.js', 'assets/spotify-mix.js'].map(name => path.join(root, name).toLowerCase()));
 const readFileSync = fs.readFileSync;
 fs.readFileSync = function readWithCrLf(file, ...options) {
   const contents = readFileSync.call(this, file, ...options);
