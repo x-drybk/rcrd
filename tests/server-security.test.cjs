@@ -106,10 +106,12 @@ async function fixture(run, { spotifyCacheUsers = {}, spotifyScope = '', spotify
   fs.mkdirSync(path.join(directory, 'assets'));
   fs.copyFileSync(path.join(__dirname, '..', 'assets', 'spotify-full-logo-white.svg'), path.join(directory, 'assets', 'spotify-full-logo-white.svg'));
   fs.copyFileSync(path.join(__dirname, '..', 'assets', 'spotify-icon-white.svg'), path.join(directory, 'assets', 'spotify-icon-white.svg'));
+  fs.copyFileSync(path.join(__dirname, '..', 'assets', 'spotify-mix.js'), path.join(directory, 'assets', 'spotify-mix.js'));
   fs.copyFileSync(path.join(__dirname, '..', 'assets', 'rcrd-cover-placeholder.webp'), path.join(directory, 'assets', 'rcrd-cover-placeholder.webp'));
   fs.mkdirSync(path.join(directory, 'scripts'));
   fs.copyFileSync(path.join(__dirname, '..', 'scripts', 'Parse-Spotify-History.ps1'), path.join(directory, 'scripts', 'Parse-Spotify-History.ps1'));
   fs.copyFileSync(path.join(__dirname, '..', 'scripts', 'History-Event-Index.cjs'), path.join(directory, 'scripts', 'History-Event-Index.cjs'));
+  fs.copyFileSync(path.join(__dirname, '..', 'scripts', 'History-Queries.cjs'), path.join(directory, 'scripts', 'History-Queries.cjs'));
   fs.copyFileSync(path.join(__dirname, '..', 'scripts', 'History-Transaction.cjs'), path.join(directory, 'scripts', 'History-Transaction.cjs'));
   fs.writeFileSync(path.join(runtime, 'spotify-cache.json'), spotifyCacheRaw ?? JSON.stringify({ version: spotifyCacheVersion, users: { synthetic: { private: true }, ...spotifyCacheUsers } }));
   const key = crypto.randomBytes(32);
@@ -134,7 +136,8 @@ async function fixture(run, { spotifyCacheUsers = {}, spotifyScope = '', spotify
   const fakeProcess = { platform: process.platform, env: { PORT: '3000', HOST: '0.0.0.0', DISCOGS_CONSUMER_KEY: 'synthetic-key', DISCOGS_CONSUMER_SECRET: 'synthetic-secret', SPOTIFY_CLIENT_ID: 'synthetic-client', SPOTIFY_CLIENT_SECRET: 'synthetic-client-secret' }, pid: 12345, exit() { throw new Error('Unexpected process.exit in test'); } };
   fakeProcess.env.RCRD_METADATA_CONTACT = metadataContact;
   fakeProcess.env.GENIUS_ACCESS_TOKEN = geniusAccessToken;
-  const testRequire = name => name === './scripts/History-Event-Index.cjs' ? require('../scripts/History-Event-Index.cjs') : name === './scripts/History-Transaction.cjs' ? require('../scripts/History-Transaction.cjs') : name === 'node:fs' ? testFs : name === 'node:child_process' ? {
+  const historyModules = new Set(['./scripts/History-Event-Index.cjs', './scripts/History-Queries.cjs', './scripts/History-Transaction.cjs']);
+  const testRequire = name => historyModules.has(name) ? require(path.join(directory, name)) : name === 'node:fs' ? testFs : name === 'node:child_process' ? {
     spawn(command, args, options) {
       if (command !== 'powershell.exe' || !args.some(value => String(value).endsWith('Parse-Spotify-History.ps1')) || !state.historyParser) throw new Error('Unexpected child process in test');
       assert.equal(options.env.SPOTIFY_CLIENT_SECRET, undefined);
@@ -552,6 +555,10 @@ test('serves only public assets and keeps private fixture files inaccessible', (
   assert.equal(script.status, 200);
   assert.match(script.headers['content-type'], /javascript/);
   assert.equal(script.headers['referrer-policy'], 'no-referrer');
+  const mixScript = await request('/assets/spotify-mix.js');
+  assert.equal(mixScript.status, 200);
+  assert.match(mixScript.headers['content-type'], /javascript/);
+  assert.match(mixScript.body, /function buildSpotifyMix/);
   const manifest = await request('/manifest.webmanifest');
   assert.equal(manifest.status, 200);
   assert.match(manifest.headers['content-type'], /application\/manifest\+json/);

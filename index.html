@@ -41,13 +41,13 @@
         <div class="profile"><details class="profile-menu"><summary class="profile-menu-trigger" aria-label="Open profile menu" title="Profile menu"><span class="avatar is-placeholder" id="profileAvatar" aria-hidden="true">?</span><span class="profile-alert-indicator" aria-hidden="true"></span></summary><div class="profile-menu-list" aria-label="Profile options"><div class="profile-renewal-alert" role="status" hidden><strong></strong><span></span><button type="button" data-spotify-authorize>Renew Spotify</button></div><div class="profile-connections" role="group" aria-label="Account connections"><button type="button" class="connect-button" id="connectSpotify">Connect Spotify</button><button type="button" class="connect-button" id="connectDiscogs">Connect Discogs</button></div><a href="#settings" data-view="settings">Settings</a><a href="#guide" data-view="guide">Help &amp; setup guide</a><button type="button" data-profile-action="restart">Restart RCRD</button><button type="button" data-profile-action="about">About RCRD</button></div></details><div><strong id="profileName">Connect account</strong><small id="profileMeta">Spotify profile</small></div></div>
       </div>
     </aside>
-    <button type="button" class="mobile-nav-backdrop" aria-label="Close menu" hidden></button>
+    <div class="mobile-nav-backdrop" aria-hidden="true" hidden></div>
 
     <main>
       <header>
         <button class="mobile-menu" type="button" aria-label="Open menu" aria-controls="mobileSidebar" aria-expanded="false">☰</button>
         <span class="mode-label"><span><b>Spotify</b> listening</span><span><b>Discogs</b> collecting</span></span>
-        <label class="search"><span>⌕</span><input id="searchInput" placeholder="Search the Discogs catalog…" autocomplete="off" /><kbd>Ctrl K</kbd></label>
+        <label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" aria-label="Search" placeholder="Search the Discogs catalog…" autocomplete="off" /><kbd>Ctrl K</kbd></label>
         <div class="header-actions"><details class="profile-menu mobile-profile-menu"><summary class="profile-menu-trigger" aria-label="Open profile menu" title="Profile menu"><span class="avatar is-placeholder" id="profileAvatarMobile" aria-hidden="true">?</span><span class="profile-alert-indicator" aria-hidden="true"></span></summary><div class="profile-menu-list" aria-label="Profile options"><div class="profile-renewal-alert" role="status" hidden><strong></strong><span></span><button type="button" data-spotify-authorize>Renew Spotify</button></div><div class="profile-connections" role="group" aria-label="Account connections"><button type="button" class="connect-button" id="connectSpotifyMobile">Connect Spotify</button><button type="button" class="connect-button" id="connectDiscogsMobile">Connect Discogs</button></div><a href="#settings" data-view="settings">Settings</a><a href="#guide" data-view="guide">Help &amp; setup guide</a><button type="button" data-profile-action="restart">Restart RCRD</button><button type="button" data-profile-action="about">About RCRD</button></div></details></div>
       </header>
 
@@ -148,6 +148,7 @@
     <dialog id="restartConfirmDialog" aria-labelledby="restartConfirmTitle" aria-describedby="restartConfirmDescription"><p class="eyebrow">APPLICATION</p><h2 id="restartConfirmTitle">Restart RCRD?</h2><p id="restartConfirmDescription">Playback will be interrupted briefly. Your connections and preferences will be kept.</p><form method="dialog" class="restart-confirm-actions"><button type="submit" value="cancel" class="restart-confirm-cancel">Cancel</button><button type="submit" value="restart" class="primary restart-confirm-approve">Restart RCRD</button></form></dialog>
     <div class="toast" id="toast"></div>
     <script defer src="https://sdk.scdn.co/spotify-player.js"></script>
+    <script src="assets/spotify-mix.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

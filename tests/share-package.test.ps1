@@ -4,6 +4,8 @@ $packageVersion = (Get-Content (Join-Path (Split-Path -Parent $PSScriptRoot) 'pa
 $included = @(& $builder -ListIncludedFiles)
 if ($included.Count -lt 10 -or $included -notcontains 'README.md') { throw 'The share-package manifest is incomplete.' }
 if ($included -notcontains 'assets/spotify-icon-white.svg') { throw 'The share-package manifest omits the Spotify icon.' }
+if ($included -notcontains 'assets/spotify-mix.js') { throw 'The share-package manifest omits the Mix selection script.' }
+if ($included -notcontains 'scripts/History-Queries.cjs') { throw 'The share-package manifest omits the listening-history query module.' }
 if ($included -notcontains 'assets/rcrd-cover-placeholder.webp') { throw 'The share-package manifest omits the disconnected cover artwork.' }
 if ($included -notcontains 'assets/rcrd-project-overview.png') { throw 'The share-package manifest omits the project overview screenshot.' }
 if ($included -notcontains 'LICENSE') { throw 'The share-package manifest omits the license.' }
